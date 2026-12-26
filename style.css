@@ -1,0 +1,188 @@
+:root {
+  --paper: #f6f1e7;
+  --ink: #171614;
+  --ink-soft: #575349;
+  --rule: #171614;
+  --accent: #c84b31;
+  --done-tint: #e8e2d5;
+  --done-ink: #7c7568;
+  --danger: #9e1b1b;
+  --danger-wash: rgba(158, 27, 27, 0.08);
+  --mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: "Space Grotesk", "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--sans);
+  background-color: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 64px 20px 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-image: linear-gradient(to right, rgba(23, 22, 20, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 22, 20, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.input {
+  width: 100%;
+  max-width: 560px;
+  height: 52px;
+  padding: 0 16px;
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--ink);
+  background-color: var(--paper);
+  border: 2px solid var(--rule);
+  border-radius: 0;
+  box-shadow: 5px 5px 0 var(--rule);
+  outline: none;
+  transition: transform 0.12s steps(2), box-shadow 0.12s steps(2), background-color 0.15s ease;
+}
+
+.input::placeholder {
+  color: var(--ink-soft);
+}
+
+.input:focus {
+  background-color: #fffdf9;
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 var(--accent);
+  border-color: var(--rule);
+}
+
+.add {
+  width: 100%;
+  max-width: 560px;
+  height: 48px;
+  margin-top: 14px;
+  padding: 0 20px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--paper);
+  background-color: var(--ink);
+  border: 2px solid var(--rule);
+  border-radius: 0;
+  box-shadow: 5px 5px 0 var(--accent);
+  cursor: pointer;
+  transition: transform 0.12s steps(2), box-shadow 0.12s steps(2), background-color 0.15s ease;
+}
+
+.add:hover {
+  background-color: var(--accent);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.add:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.tasks {
+  width: 100%;
+  max-width: 560px;
+  margin-top: 36px;
+  border-top: 2px solid var(--rule);
+  counter-reset: item;
+}
+
+.tasks > div {
+  counter-increment: item;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 4px;
+  border-bottom: 1.5px solid var(--rule);
+  background-color: transparent;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: background-color 0.15s ease, padding-left 0.15s ease;
+}
+
+.tasks > div::before {
+  content: "0" counter(item);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 3px 7px;
+  border: 1.5px solid var(--rule);
+  background-color: var(--paper);
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.tasks > div:hover {
+  background-color: rgba(23, 22, 20, 0.03);
+  padding-left: 10px;
+}
+
+.tasks > div.no::before {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tasks > div.yes {
+  background-color: var(--done-tint);
+}
+
+.tasks > div.yes::before {
+  content: "OK";
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.tasks > div p {
+  flex: 1;
+  min-width: 0;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.tasks > div.yes p {
+  color: var(--done-ink);
+  text-decoration: line-through wavy var(--accent);
+  text-decoration-thickness: 1.5px;
+}
+
+.tasks > div button {
+  flex-shrink: 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 6px 10px;
+  color: var(--danger);
+  background-color: transparent;
+  border: 1.5px solid var(--danger);
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tasks > div button:hover {
+  background-color: var(--danger);
+  color: var(--paper);
+}
+
+.tasks > div button:active {
+  background-color: var(--danger-wash);
+}
